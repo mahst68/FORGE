@@ -1,0 +1,9 @@
+{
+  "user_info": {
+    "username": "user1",
+    "password": "wrong",
+    "message": "Invalid credentials",
+    "auth": 0
+  },
+  "server_info": []
+}

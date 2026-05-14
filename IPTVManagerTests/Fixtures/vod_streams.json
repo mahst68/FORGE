@@ -1,0 +1,36 @@
+[
+  {
+    "num": 1,
+    "name": "Inception",
+    "stream_type": "movie",
+    "stream_id": 555,
+    "stream_icon": "https://posters.example/inception.jpg",
+    "rating": "8.8",
+    "rating_5based": "4.4",
+    "added": "1700000000",
+    "category_id": "10",
+    "container_extension": "mkv",
+    "custom_sid": "",
+    "direct_source": ""
+  },
+  {
+    "num": "2",
+    "name": "Interstellar",
+    "stream_id": "556",
+    "stream_icon": null,
+    "rating": null,
+    "rating_5based": 4.3,
+    "added": "1700000100",
+    "category_id": 10,
+    "container_extension": "mp4"
+  },
+  {
+    "num": 3,
+    "name": "Unrated Title",
+    "stream_id": "557",
+    "stream_icon": "0",
+    "rating": "",
+    "rating_5based": null,
+    "category_id": null
+  }
+]

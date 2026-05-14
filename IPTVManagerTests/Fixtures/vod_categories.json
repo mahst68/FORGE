@@ -1,0 +1,4 @@
+[
+  {"category_id": "100", "category_name": "Movies | Action", "parent_id": 0},
+  {"category_id": 101, "category_name": "Movies | Drama", "parent_id": 0}
+]

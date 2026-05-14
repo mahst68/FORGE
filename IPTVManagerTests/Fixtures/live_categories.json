@@ -1,0 +1,5 @@
+[
+  {"category_id": "1", "category_name": "UK | Entertainment", "parent_id": 0},
+  {"category_id": 2, "category_name": "US | News", "parent_id": "0"},
+  {"category_id": "12", "category_name": "Sports"}
+]
