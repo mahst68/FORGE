@@ -42,6 +42,32 @@ struct XtreamUserInfo: Decodable, Hashable, Sendable {
         case allowedOutputFormats = "allowed_output_formats"
     }
 
+    init(
+        username: String? = nil,
+        password: String? = nil,
+        message: String? = nil,
+        auth: Int = 1,
+        status: String? = nil,
+        expDate: String? = nil,
+        isTrial: String? = nil,
+        activeCons: String? = nil,
+        createdAt: String? = nil,
+        maxConnections: String? = nil,
+        allowedOutputFormats: [String]? = nil
+    ) {
+        self.username = username
+        self.password = password
+        self.message = message
+        self.auth = auth
+        self.status = status
+        self.expDate = expDate
+        self.isTrial = isTrial
+        self.activeCons = activeCons
+        self.createdAt = createdAt
+        self.maxConnections = maxConnections
+        self.allowedOutputFormats = allowedOutputFormats
+    }
+
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.username = try c.decodeFlexibleStringIfPresent(forKey: .username)
@@ -103,6 +129,12 @@ struct XtreamCategory: Decodable, Hashable, Sendable {
         case parentId = "parent_id"
     }
 
+    init(categoryId: String, categoryName: String, parentId: Int = 0) {
+        self.categoryId = categoryId
+        self.categoryName = categoryName
+        self.parentId = parentId
+    }
+
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.categoryId = try c.decodeFlexibleString(forKey: .categoryId)
@@ -138,6 +170,34 @@ struct XtreamLiveStream: Decodable, Hashable, Sendable {
         case tvArchive = "tv_archive"
         case directSource = "direct_source"
         case tvArchiveDuration = "tv_archive_duration"
+    }
+
+    init(
+        streamId: String,
+        name: String,
+        streamType: String? = "live",
+        streamIcon: String? = nil,
+        epgChannelId: String? = nil,
+        added: String? = nil,
+        categoryId: String? = nil,
+        customSid: String? = nil,
+        tvArchive: Int = 0,
+        directSource: String? = nil,
+        tvArchiveDuration: Int = 0,
+        num: Int? = nil
+    ) {
+        self.streamId = streamId
+        self.name = name
+        self.streamType = streamType
+        self.streamIcon = streamIcon
+        self.epgChannelId = epgChannelId
+        self.added = added
+        self.categoryId = categoryId
+        self.customSid = customSid
+        self.tvArchive = tvArchive
+        self.directSource = directSource
+        self.tvArchiveDuration = tvArchiveDuration
+        self.num = num
     }
 
     init(from decoder: Decoder) throws {
@@ -183,6 +243,34 @@ struct XtreamVODStream: Decodable, Hashable, Sendable {
         case containerExtension = "container_extension"
         case customSid = "custom_sid"
         case directSource = "direct_source"
+    }
+
+    init(
+        streamId: String,
+        name: String,
+        streamType: String? = "movie",
+        streamIcon: String? = nil,
+        rating: String? = nil,
+        rating5based: Double? = nil,
+        added: String? = nil,
+        categoryId: String? = nil,
+        containerExtension: String? = nil,
+        customSid: String? = nil,
+        directSource: String? = nil,
+        num: Int? = nil
+    ) {
+        self.streamId = streamId
+        self.name = name
+        self.streamType = streamType
+        self.streamIcon = streamIcon
+        self.rating = rating
+        self.rating5based = rating5based
+        self.added = added
+        self.categoryId = categoryId
+        self.containerExtension = containerExtension
+        self.customSid = customSid
+        self.directSource = directSource
+        self.num = num
     }
 
     init(from decoder: Decoder) throws {
@@ -232,6 +320,42 @@ struct XtreamSeries: Decodable, Hashable, Sendable {
         case youtubeTrailer = "youtube_trailer"
         case episodeRunTime = "episode_run_time"
         case categoryId = "category_id"
+    }
+
+    init(
+        seriesId: String,
+        name: String,
+        cover: String? = nil,
+        plot: String? = nil,
+        cast: String? = nil,
+        director: String? = nil,
+        genre: String? = nil,
+        releaseDate: String? = nil,
+        lastModified: String? = nil,
+        rating: String? = nil,
+        rating5based: Double? = nil,
+        backdropPath: [String]? = nil,
+        youtubeTrailer: String? = nil,
+        episodeRunTime: String? = nil,
+        categoryId: String? = nil,
+        num: Int? = nil
+    ) {
+        self.seriesId = seriesId
+        self.name = name
+        self.cover = cover
+        self.plot = plot
+        self.cast = cast
+        self.director = director
+        self.genre = genre
+        self.releaseDate = releaseDate
+        self.lastModified = lastModified
+        self.rating = rating
+        self.rating5based = rating5based
+        self.backdropPath = backdropPath
+        self.youtubeTrailer = youtubeTrailer
+        self.episodeRunTime = episodeRunTime
+        self.categoryId = categoryId
+        self.num = num
     }
 
     init(from decoder: Decoder) throws {

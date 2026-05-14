@@ -83,6 +83,17 @@ enum Migrations {
             )
         }
 
+        migrator.registerMigration("v2.addRawStreamsDeletedAt") { db in
+            try db.alter(table: "raw_streams") { t in
+                t.add(column: "deleted_at", .datetime)
+            }
+            try db.create(
+                index: "idx_raw_streams_provider_deleted_at",
+                on: "raw_streams",
+                columns: ["provider_id", "deleted_at"]
+            )
+        }
+
         return migrator
     }
 }

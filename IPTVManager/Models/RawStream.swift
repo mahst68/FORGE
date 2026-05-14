@@ -19,6 +19,7 @@ struct RawStream: Identifiable, Codable, Hashable, Sendable, FetchableRecord, Mu
     var streamType: StreamType
     var createdAt: Date
     var updatedAt: Date
+    var deletedAt: Date?
 
     static let databaseTableName = "raw_streams"
     static let databaseColumnEncodingStrategy: DatabaseColumnEncodingStrategy = .convertToSnakeCase
@@ -35,7 +36,8 @@ struct RawStream: Identifiable, Codable, Hashable, Sendable, FetchableRecord, Mu
         tvgId: String? = nil,
         streamType: StreamType,
         createdAt: Date = Date(),
-        updatedAt: Date = Date()
+        updatedAt: Date = Date(),
+        deletedAt: Date? = nil
     ) {
         self.id = id
         self.providerId = providerId
@@ -48,6 +50,7 @@ struct RawStream: Identifiable, Codable, Hashable, Sendable, FetchableRecord, Mu
         self.streamType = streamType
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.deletedAt = deletedAt
     }
 
     mutating func didInsert(_ inserted: InsertionSuccess) {
