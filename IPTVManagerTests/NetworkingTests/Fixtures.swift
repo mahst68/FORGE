@@ -7,20 +7,24 @@ enum FixtureError: Error, CustomStringConvertible {
 
     var description: String {
         switch self {
-        case .notFound(let name): "Fixture not found: \(name).json"
+        case .notFound(let name): "Fixture not found: \(name)"
         }
     }
 }
 
 enum Fixtures {
-    static func data(_ name: String) throws -> Data {
+    static func data(_ name: String, ext: String = "json") throws -> Data {
+        try Data(contentsOf: url(name, ext: ext))
+    }
+
+    static func url(_ name: String, ext: String = "json") throws -> URL {
         let bundle = Bundle(for: FixturesAnchor.self)
-        if let url = bundle.url(forResource: name, withExtension: "json") {
-            return try Data(contentsOf: url)
+        if let url = bundle.url(forResource: name, withExtension: ext) {
+            return url
         }
-        if let url = bundle.url(forResource: name, withExtension: "json", subdirectory: "Fixtures") {
-            return try Data(contentsOf: url)
+        if let url = bundle.url(forResource: name, withExtension: ext, subdirectory: "Fixtures") {
+            return url
         }
-        throw FixtureError.notFound(name)
+        throw FixtureError.notFound("\(name).\(ext)")
     }
 }

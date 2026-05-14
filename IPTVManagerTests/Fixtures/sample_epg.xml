@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv generator-info-name="test-fixture">
+  <channel id="bbc1.uk">
+    <display-name>BBC One</display-name>
+    <icon src="https://logos.example/bbc1.png"/>
+  </channel>
+  <channel id="bbc2.uk">
+    <display-name>BBC Two</display-name>
+  </channel>
+  <channel id="news24.tv"/>
+  <programme start="20260512183000 +0000" stop="20260512190000 +0000" channel="bbc1.uk">
+    <title>News at Six</title>
+    <desc>Headlines and weather.</desc>
+    <category>News</category>
+  </programme>
+  <programme start="20260512190000 +0000" stop="20260512200000 +0000" channel="bbc1.uk">
+    <title>EastEnders</title>
+    <desc>Soap drama in the East End.</desc>
+    <category>Drama</category>
+  </programme>
+  <programme start="20260512190000" stop="20260512200000" channel="bbc2.uk">
+    <title>No Timezone Show</title>
+  </programme>
+  <programme start="20260512183000 -0500" stop="20260512190000 -0500" channel="bbc2.uk">
+    <title>EST Broadcast</title>
+    <desc>Same wall-clock time, different offset.</desc>
+  </programme>
+  <programme start="20260512183000 +05:30" stop="20260512190000 +05:30" channel="bbc2.uk">
+    <title>Colon Timezone</title>
+  </programme>
+  <programme start="NOT_A_DATE" stop="ALSO_NOT" channel="news24.tv">
+    <title>Should Be Skipped Silently</title>
+  </programme>
+  <programme start="20260512183000 +0000" stop="20260512190000 +0000" channel="">
+    <title>Empty Channel Attribute</title>
+  </programme>
+  <programme start="20260512183000 +0000" stop="20260512190000 +0000" channel="news24.tv">
+    <title>News at 6:30</title>
+  </programme>
+</tv>
