@@ -16,6 +16,14 @@ struct IPTVManagerApp: App {
         WindowGroup {
             ContentView()
                 .environment(environment)
+                .task {
+                    await environment.serverController.bootstrapAtLaunch()
+                }
+        }
+
+        Settings {
+            SettingsView()
+                .environment(environment)
         }
     }
 }

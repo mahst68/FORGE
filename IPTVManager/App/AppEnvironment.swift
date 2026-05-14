@@ -7,8 +7,10 @@ import GRDB
 final class AppEnvironment {
     let database: DatabaseQueue
     let providerSync: ProviderSync
+    let outputCache: OutputCache
+    let serverController: ServerController
 
-    init(database: DatabaseQueue) throws {
+    init(database: DatabaseQueue, outputDirectory: URL? = nil) throws {
         self.database = database
         try Migrations.makeMigrator().migrate(database)
         self.providerSync = ProviderSync(
@@ -18,6 +20,10 @@ final class AppEnvironment {
             rawStreams: RawStreamRepository(database),
             channels: ChannelRepository(database)
         )
+        let outputDir = try outputDirectory ?? OutputCache.defaultDirectory()
+        let cache = try OutputCache(dbWriter: database, directory: outputDir)
+        self.outputCache = cache
+        self.serverController = ServerController(cache: cache, server: LocalServer(cache: cache))
     }
 
     // MARK: Repository factories
@@ -37,7 +43,11 @@ final class AppEnvironment {
 
     static func inMemory() throws -> AppEnvironment {
         let queue = try DatabaseQueue()
-        return try AppEnvironment(database: queue)
+        // Each in-memory environment gets its own temp output directory so concurrent
+        // tests don't clobber each other's cached files.
+        let tmp = FileManager.default.temporaryDirectory
+            .appendingPathComponent("iptv-test-output-\(UUID().uuidString)", isDirectory: true)
+        return try AppEnvironment(database: queue, outputDirectory: tmp)
     }
 
     static func defaultDatabaseURL() throws -> URL {
