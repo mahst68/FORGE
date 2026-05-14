@@ -54,6 +54,34 @@ struct ChannelRepository: Sendable {
             .values(in: dbWriter)
     }
 
+    func observeByGroup(_ groupName: String) -> AsyncValueObservation<[Channel]> {
+        ValueObservation
+            .tracking { db in
+                try Channel
+                    .filter(Column("group_name") == groupName)
+                    .order(Column("sort_order"), Column("display_name"))
+                    .fetchAll(db)
+            }
+            .values(in: dbWriter)
+    }
+
+    /// Channels that have at least one mapping pointing at a raw_stream from the
+    /// given provider. Hits three tables — re-observation triggers on any of them.
+    func observeByProvider(_ providerId: String) -> AsyncValueObservation<[Channel]> {
+        ValueObservation
+            .tracking { db in
+                try Channel.fetchAll(db, sql: """
+                    SELECT DISTINCT channels.*
+                    FROM channels
+                    JOIN channel_mappings ON channel_mappings.channel_id = channels.id
+                    JOIN raw_streams ON raw_streams.id = channel_mappings.raw_stream_id
+                    WHERE raw_streams.provider_id = ?
+                    ORDER BY channels.sort_order, channels.display_name
+                    """, arguments: [providerId])
+            }
+            .values(in: dbWriter)
+    }
+
     // MARK: - Mappings
 
     func mappings(forChannel channelId: String) async throws -> [ChannelMapping] {

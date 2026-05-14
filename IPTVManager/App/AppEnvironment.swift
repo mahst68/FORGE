@@ -6,11 +6,28 @@ import GRDB
 @Observable
 final class AppEnvironment {
     let database: DatabaseQueue
+    let providerSync: ProviderSync
 
     init(database: DatabaseQueue) throws {
         self.database = database
         try Migrations.makeMigrator().migrate(database)
+        self.providerSync = ProviderSync(
+            dbWriter: database,
+            clientFactory: XtreamClientFactories.default,
+            providers: ProviderRepository(database),
+            rawStreams: RawStreamRepository(database),
+            channels: ChannelRepository(database)
+        )
     }
+
+    // MARK: Repository factories
+
+    func providerRepository() -> ProviderRepository { ProviderRepository(database) }
+    func channelRepository() -> ChannelRepository { ChannelRepository(database) }
+    func rawStreamRepository() -> RawStreamRepository { RawStreamRepository(database) }
+    func epgRepository() -> EPGRepository { EPGRepository(database) }
+
+    // MARK: Lifecycle
 
     static func makeDefault() throws -> AppEnvironment {
         let url = try defaultDatabaseURL()
