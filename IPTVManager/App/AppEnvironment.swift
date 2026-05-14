@@ -7,19 +7,20 @@ import GRDB
 final class AppEnvironment {
     let database: DatabaseQueue
 
-    init(database: DatabaseQueue) {
+    init(database: DatabaseQueue) throws {
         self.database = database
+        try Migrations.makeMigrator().migrate(database)
     }
 
     static func makeDefault() throws -> AppEnvironment {
         let url = try defaultDatabaseURL()
         let queue = try DatabaseQueue(path: url.path)
-        return AppEnvironment(database: queue)
+        return try AppEnvironment(database: queue)
     }
 
     static func inMemory() throws -> AppEnvironment {
         let queue = try DatabaseQueue()
-        return AppEnvironment(database: queue)
+        return try AppEnvironment(database: queue)
     }
 
     static func defaultDatabaseURL() throws -> URL {
